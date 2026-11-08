@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Eesa Kamaldien is an independent developer building playful mobile games and practical everyday apps. Explore HangFate, SortFate and Shoperb.">
+  <meta name="theme-color" content="#f7f6f3">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Eesa Kamaldien | Independent App &amp; Game Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --ink: #182126;
+      --muted: #56636a;
+      --line: #e4e7e4;
+      --accent: #235e68;
+      --accent-dark: #17464f;
+      --shadow: 0 14px 45px rgba(18, 35, 40, .06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--accent-dark); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #287b88; outline-offset: 4px; border-radius: 3px; }
+    .skip-link { position: absolute; top: -100px; left: 18px; z-index: 10; padding: 10px 15px; background: white; }
+    .skip-link:focus { top: 12px; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { background: rgba(255,255,255,.73); border-bottom: 1px solid var(--line); }
+    .topbar { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .identity { display: inline-flex; align-items: center; gap: 13px; color: var(--ink); text-decoration: none; font-weight: 760; letter-spacing: -.025em; }
+    .monogram { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: #dcebec; color: var(--accent-dark); font-weight: 850; letter-spacing: -.06em; }
+    nav { display: flex; gap: 24px; flex-wrap: wrap; }
+    nav a { font-size: .95rem; font-weight: 650; text-decoration: none; }
+    nav a:hover, .text-link:hover { text-decoration: underline; }
+    .hero { position: relative; padding: clamp(75px, 11vw, 140px) 0 98px; overflow: hidden; }
+    .hero::after { content: ""; pointer-events: none; position: absolute; width: 560px; height: 560px; border-radius: 50%; right: -200px; top: -210px; background: radial-gradient(circle, #dfeeee 0, #e9f0e8 44%, transparent 72%); opacity: .85; }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: block; width: 23px; height: 2px; background: var(--accent); }
+    h1, h2, h3 { margin-top: 0; line-height: 1.14; letter-spacing: -.045em; }
+    h1 { font-size: clamp(3.2rem, 8.7vw, 6.5rem); margin-bottom: 25px; font-weight: 820; }
+    .hero p { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.34rem); line-height: 1.7; }
+    .hero-actions { margin-top: 33px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 12px 19px; border-radius: 10px; font-weight: 750; text-decoration: none; border: 1px solid var(--accent-dark); transition: transform .15s ease, background-color .15s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent-dark); color: white; }
+    .button-primary:hover { background: #113942; }
+    .button-secondary { background: transparent; color: var(--accent-dark); }
+    .button-secondary:hover { background: #e8f0ec; }
+    section { scroll-margin-top: 35px; }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 27px; }
+    .section-kicker { color: var(--accent); margin: 0 0 10px; font-size: .82rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-size: clamp(2rem, 4.4vw, 3rem); }
+    .section-intro { color: var(--muted); max-width: 390px; margin: 0; }
+    .projects { padding: 24px 0 90px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { min-width: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); padding: clamp(23px, 3vw, 32px); display: flex; flex-direction: column; }
+    .app-icon { width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center; font-size: 1.8rem; font-weight: 850; margin-bottom: 28px; }
+    .app-icon.hang { background: #ede6ff; color: #66419b; }
+    .app-icon.sort { background: #e7efff; color: #365d9e; }
+    .app-icon.shop { background: #e4f1df; color: #416a35; }
+    .category { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 780; letter-spacing: .09em; text-transform: uppercase; }
+    h3 { margin-bottom: 12px; font-size: 1.65rem; }
+    .card p:not(.category) { margin: 0 0 26px; color: var(--muted); }
+    .card-footer { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+    .text-link { font-weight: 750; text-decoration: none; }
+    .contact-wrap { border-top: 1px solid var(--line); background: #edf2ef; padding: 74px 0 82px; }
+    .contact-layout { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .contact-wrap p { color: var(--muted); max-width: 580px; margin: 16px 0 0; }
+    .email-link { display: inline-flex; flex-shrink: 0; border: 1px solid #9cb9b4; background: white; border-radius: 11px; padding: 13px 20px; font-weight: 750; text-decoration: none; overflow-wrap: anywhere; }
+    .email-link:hover { background: #f7fafa; }
+    footer { padding: 28px 0 35px; background: #182b30; color: #d3e0dd; font-size: .88rem; }
+    .footer-layout { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    footer p { margin: 0; }
+    footer a { color: #d3e0dd; }
+    @media (max-width: 850px) {
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 230px; }
+      .app-icon { margin-bottom: 19px; }
+      .section-header, .contact-layout { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: calc(100% - 32px); }
+      .topbar { min-height: 75px; }
+      .identity { gap: 9px; font-size: .96rem; }
+      .monogram { width: 37px; height: 37px; border-radius: 11px; }
+      nav { gap: 13px; }
+      nav a { font-size: .89rem; }
+      .hero { padding: 70px 0 66px; }
+      .projects { padding: 10px 0 65px; }
+      .contact-wrap { padding: 60px 0; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="shell topbar">
+      <a class="identity" href="/" aria-label="Eesa Kamaldien homepage"><span class="monogram" aria-hidden="true">EK</span><span>Eesa Kamaldien</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#apps">Apps &amp; games</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="shell hero-content">
+        <span class="eyebrow">Independent app &amp; game developer</span>
+        <h1 id="welcome-title">Eesa Kamaldien<span aria-hidden="true">.</span></h1>
+        <p>I build playful mobile games and practical apps designed to make everyday moments a little more enjoyable.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#apps">Explore my projects <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+    <section class="projects" id="apps" aria-labelledby="apps-title">
+      <div class="shell">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">What I'm building</p>
+            <h2 id="apps-title">Apps &amp; games</h2>
+          </div>
+          <p class="section-intro">A collection of puzzle games and useful tools, each with its own personality.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="app-icon hang" aria-hidden="true">H</span>
+            <p class="category">Word game</p>
+            <h3>HangFate</h3>
+            <p>A word-guessing adventure with daily challenges, quirky disasters and a character named Fate.</p>
+            <div class="card-footer"><a class="text-link" href="https://eesakam.github.io/fate-privacy/">Privacy policy <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="card">
+            <span class="app-icon sort" aria-hidden="true">S</span>
+            <p class="category">Puzzle game</p>
+            <h3>SortFate</h3>
+            <p>A colourful ball-sorting puzzle with thoughtful challenges, progress to unlock and Fate along for the ride.</p>
+            <div class="card-footer"><a class="text-link" href="https://eesakam.github.io/sortfate-privacy/">Privacy policy <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="card">
+            <span class="app-icon shop" aria-hidden="true">S</span>
+            <p class="category">Everyday utility</p>
+            <h3>Shoperb</h3>
+            <p>A practical shopping-list companion to organise purchases, track prices and keep your lists close.</p>
+            <div class="card-footer"><a class="text-link" href="https://eesakam.github.io/shoperb-privacy/">Privacy policy <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="contact-wrap" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
+        <div>
+          <p class="section-kicker">Questions or feedback?</p>
+          <h2 id="contact-title">Let's talk.</h2>
+          <p>For app support, privacy questions or a message about a project, you're welcome to reach out.</p>
+        </div>
+        <a class="email-link" href="mailto:Ekamaldien@gmail.com">Ekamaldien@gmail.com <span aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-layout">
+      <p>© 2026 Eesa Kamaldien. Independent developer.</p>
+      <p>Made with care. <a href="#main">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>
